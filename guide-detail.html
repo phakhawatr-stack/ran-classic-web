@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide Detail — Ran Classic | Maxion Tech</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="container" style="padding-bottom:64px;">
+    <div class="section-heading-right">
+      <div class="eyebrow">Ran Classic</div>
+      <h1>Game Guide</h1>
+    </div>
+
+    <!-- Matches Web (1).png Column 2 Bottom -->
+    <article class="dark-panel-card" style="max-width:860px;margin:0 auto;" id="guide-detail-card"></article>
+
+    <div style="text-align:center;margin-top:26px;">
+      <a href="guide.html" class="btn-nav-crimson" style="display:inline-block;padding:10px 36px;border-radius:999px;">Go back</a>
+    </div>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id") || "1";
+      const guide = window.RAN_DATA.guides.find((g) => g.id === id) || window.RAN_DATA.guides[0];
+
+      document.getElementById("guide-detail-card").innerHTML = `
+        <div style="text-align:center;margin-bottom:20px;">
+          <h2 class="font-display" style="font-size:1.7rem;">${guide.title}</h2>
+          <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px;">${guide.howTo}</p>
+        </div>
+
+        <div style="background:linear-gradient(135deg,#280507,#121216);border:1px solid var(--border-crimson);border-radius:10px;padding:24px;margin-bottom:24px;text-align:center;">
+          <div class="font-display" style="font-size:1.2rem;color:var(--crimson-glow);">${guide.subtitle}</div>
+        </div>
+
+        <ul style="gap:12px;">
+          ${guide.body.map((line) => `<li>${line}</li>`).join("")}
+        </ul>
+      `;
+    });
+  </script>
+</body>
+</html>

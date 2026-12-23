@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ran Classic — Main Page | Maxion Tech</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <!-- Hero Section (Matches Web (1).png Left Column) -->
+  <section class="hero-home">
+    <img src="assets/img/hero-banner.jpg" alt="Ran Classic Hero Key Art" class="hero-bg-img" />
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-action-stack">
+        <a href="pre-register.html" class="hero-stack-btn">
+          <span data-i18n="hero_pre">PRE-REGISTER</span>
+          <span>→</span>
+        </a>
+        <a href="shop.html" class="hero-stack-btn">
+          <span data-i18n="hero_shop">SHOP</span>
+          <span>→</span>
+        </a>
+        <a href="redeem.html" class="hero-stack-btn">
+          <span data-i18n="hero_redeem">REDEEM CODE</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="hero-bottom-info">
+        <div class="hero-title-block">
+          <h1 data-i18n="hero_title">RAN CLASSIC</h1>
+          <p data-i18n="hero_sub">1:1 Parity Episode 7 Classic Remake on Unreal Engine 5.8 + Rust Server. 3 Campuses, 30 Class/Gender Builds, 101 Maps.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+          <div id="hero-countdown"></div>
+          <div class="server-badge-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_status">Pre-Sale: 1 Feb – 16 Mar 2027 • OBT: Mid-March 2027 (PC / Android / iOS)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Quick-Link Cards: News, Guide, Rule, Server -->
+  <section class="quick-cards-section">
+    <div class="container">
+      <div class="quick-cards-grid">
+        <a href="news.html" class="quick-card">
+          <div class="quick-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+          </div>
+          <div class="quick-card-title" data-i18n="q_news">News</div>
+          <div class="quick-card-sub" data-i18n="q_news_sub">Updates &amp; Patch Notes</div>
+        </a>
+
+        <a href="guide.html" class="quick-card">
+          <div class="quick-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="quick-card-title" data-i18n="q_guide">Guide</div>
+          <div class="quick-card-sub" data-i18n="q_guide_sub">Classes &amp; Refining</div>
+        </a>
+
+        <a href="rules.html" class="quick-card">
+          <div class="quick-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="quick-card-title" data-i18n="q_rule">Rule</div>
+          <div class="quick-card-sub" data-i18n="q_rule_sub">2-Client &amp; Fair Play</div>
+        </a>
+
+        <a href="about.html" class="quick-card">
+          <div class="quick-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+          </div>
+          <div class="quick-card-title" data-i18n="q_server">Server</div>
+          <div class="quick-card-sub" data-i18n="q_server_sub">UE 5.8 + Rust Specs</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ranking Section -->
+  <section class="section-block">
+    <div class="container">
+      <div class="rank-toggle-wrap">
+        <div class="rank-toggle" id="home-rank-toggle">
+          <button type="button" class="active" data-rank="type1" data-i18n="rank_type_1">Rank type 1 (Club Power)</button>
+          <button type="button" data-rank="type2" data-i18n="rank_type_2">Rank type 2 (PvP / Level)</button>
+        </div>
+      </div>
+
+      <div class="section-header-center">
+        <h2 data-i18n="ranking_title">Ranking</h2>
+      </div>
+
+      <div class="podium-grid" id="home-podium"></div>
+      <div style="text-align:center;margin-top:22px;">
+        <a href="ranking.html" class="btn-nav-light" style="display:inline-block;">View Full Leaderboard →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Banner Carousel -->
+  <section class="section-block">
+    <div class="container">
+      <div class="event-carousel" id="event-carousel">
+        <div class="event-slides" id="event-slides">
+          <div class="event-slide">
+            <img src="assets/img/event-banner-1.svg" alt="Pre-Sale Event" class="event-bg" style="opacity:0.9;" />
+            <div class="event-slide-overlay"></div>
+            <div class="event-slide-content">
+              <span class="event-tag">PRE-SALE EVENT • 1 FEB – 16 MAR 2027</span>
+              <h3>Founder's Packs — Limited 500 Sets</h3>
+              <p>จับจองแพ็กเกจผู้ก่อตั้ง 4 ระดับ รับมอเตอร์ไซค์ 250cc Founder และชุด Chairman's Golden S-Tier ก่อนใคร</p>
+              <a href="shop.html" class="btn-nav-crimson">View Item Shop</a>
+            </div>
+          </div>
+
+          <div class="event-slide">
+            <img src="assets/img/event-banner-2.svg" alt="Weekly Club Wars" class="event-bg" style="opacity:0.9;" />
+            <div class="event-slide-overlay"></div>
+            <div class="event-slide-content">
+              <span class="event-tag">WEEKLY CLUB WARS • 45,000 THB/WEEK</span>
+              <h3>ชิงห้องคอมพิวเตอร์ 3 สถาบัน &amp; ตลาดปลอดภาษี</h3>
+              <p>ทุกวันเสาร์-อาทิตย์ 20:00–21:00 น. รับเงินรางวัลประจำสัปดาห์ + ภาษีตั้งร้านในตลาด 2% เข้าคลังกิลด์</p>
+              <a href="guide-detail.html?id=5" class="btn-nav-crimson">War Rules &amp; Bounties</a>
+            </div>
+          </div>
+
+          <div class="event-slide">
+            <img src="assets/img/event-banner-3.svg" alt="Nostalgic Event R-A-N-L-E-G-A-C-Y" class="event-bg" style="opacity:0.9;" />
+            <div class="event-slide-overlay"></div>
+            <div class="event-slide-content">
+              <span class="event-tag">NOSTALGIC EVENT • R-A-N-L-E-G-A-C-Y</span>
+              <h3>สะสมตัวอักษรแลกกล่องสมบัติผู้อำนวยการ</h3>
+              <p>ดรอปตัวอักษรจากมอนสเตอร์ทุกแมป ลุ้นรับสร้อยคอคุ้มครองและบัตรปรับเรท RV ฟรี!</p>
+              <a href="news.html" class="btn-nav-crimson">Read All Events</a>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="carousel-arrow prev" id="event-prev" aria-label="Previous">‹</button>
+        <button type="button" class="carousel-arrow next" id="event-next" aria-label="Next">›</button>
+      </div>
+      <div class="carousel-dots" id="event-dots"></div>
+    </div>
+  </section>
+
+  <!-- Update / News List Box -->
+  <section class="section-block">
+    <div class="container">
+      <div class="update-box">
+        <div class="update-box-header">
+          <h3 data-i18n="update_title">Update</h3>
+          <a href="news.html" style="font-size:0.82rem;color:var(--crimson-glow);">All News →</a>
+        </div>
+        <div class="update-grid">
+          <div class="update-preview-card" id="update-preview"></div>
+          <div class="update-list" id="update-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="community-mount"></div>
+  <div id="footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initCountdown("hero-countdown", "2027-02-01T00:00:00+07:00", "Pre-Sale Opens In");
+      // Podium toggle
+      renderPodium("home-podium", "type1");
+      document.querySelectorAll("#home-rank-toggle button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#home-rank-toggle button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderPodium("home-podium", btn.dataset.rank);
+        });
+      });
+
+      // Event Carousel
+      const slidesEl = document.getElementById("event-slides");
+      const dotsEl = document.getElementById("event-dots");
+      const total = slidesEl.children.length;
+      let idx = 0;
+
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("button");
+        if (i === 0) d.classList.add("active");
+        d.addEventListener("click", () => goSlide(i));
+        dotsEl.appendChild(d);
+      }
+
+      function goSlide(n) {
+        idx = (n + total) % total;
+        slidesEl.style.transform = `translateX(-${idx * 100}%)`;
+        Array.from(dotsEl.children).forEach((b, k) => b.classList.toggle("active", k === idx));
+      }
+
+      document.getElementById("event-prev").addEventListener("click", () => goSlide(idx - 1));
+      document.getElementById("event-next").addEventListener("click", () => goSlide(idx + 1));
+      setInterval(() => goSlide(idx + 1), 6500);
+
+      // Update News List + Preview
+      const news = window.RAN_DATA.news;
+      const listEl = document.getElementById("update-list");
+      const prevEl = document.getElementById("update-preview");
+
+      function selectNews(i) {
+        const n = news[i];
+        prevEl.innerHTML = `
+          <div class="update-preview-media">
+            <img src="${n.img}" alt="${n.title}" onerror="this.style.display='none'" />
+          </div>
+          <div class="update-preview-body">
+            <div>
+              <span class="update-row-badge">${n.tag}</span>
+              <h4 style="margin-top:8px;">${n.title}</h4>
+              <p>${n.summary}</p>
+            </div>
+            <a href="news.html" style="font-size:0.78rem;color:var(--crimson-glow);margin-top:10px;display:inline-block;">Read details →</a>
+          </div>
+        `;
+        listEl.querySelectorAll(".update-row").forEach((r, k) => r.classList.toggle("active", k === i));
+      }
+
+      listEl.innerHTML = news.map((n, i) => `
+        <div class="update-row ${i === 0 ? "active" : ""}" data-idx="${i}">
+          <span>News : ${n.title}</span>
+          <span style="color:var(--text-muted);white-space:nowrap;">${n.date}</span>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".update-row").forEach((r) => {
+        r.addEventListener("click", () => selectNews(Number(r.dataset.idx)));
+      });
+      selectNews(0);
+    });
+  </script>
+</body>
+</html>

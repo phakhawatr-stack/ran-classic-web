@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topup — Ran Classic | Maxion Tech</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <!-- Topup Banner (Uses Item Shop Structure) -->
+  <section class="page-hero-banner" style="height:240px;">
+    <img src="assets/img/hero-banner.jpg" alt="Ran Classic Topup Banner" />
+    <div class="page-hero-title">
+      <div class="eyebrow">Cash Points (CP) • 100 CP = $1.00 USD (~35 THB)</div>
+      <h1>Topup Center</h1>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom:64px;">
+    <div class="section-heading-right">
+      <div class="eyebrow">Ran Classic</div>
+      <h1>Topup Packages</h1>
+    </div>
+
+    <!-- Row 1: CP Top-Up Packs -->
+    <div class="shop-row-header">
+      <h3>CP Top-Up Packs (เติมเงินรับ Cash Points + โบนัสสะสมรายเดือน)</h3>
+      <span style="font-size:0.8rem;color:var(--crimson-glow);">Creator Code: +5% Bonus CP</span>
+    </div>
+    <div class="shop-pack-grid" id="topup-cp-grid"></div>
+
+    <!-- Row 2: Battle Pass & VIP -->
+    <div class="shop-row-header" style="margin-top:44px;">
+      <h3>Campus VIP, Battle Pass &amp; Special Packs</h3>
+      <span style="font-size:0.8rem;color:var(--text-secondary);">Instant In-Game Delivery</span>
+    </div>
+    <div class="shop-pack-grid" id="topup-pass-grid"></div>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { cpPacks, passes } = window.RAN_DATA.topup;
+
+      function renderCards(list, targetId) {
+        document.getElementById(targetId).innerHTML = list.map((item) => `
+          <div class="shop-card">
+            <div>
+              <div class="shop-thumb">
+                <span class="shop-tier-badge">${item.badge}</span>
+                ${getItemIconSvg(item.id)}
+              </div>
+              <h4 style="margin-top:12px;">${item.name}</h4>
+              <div style="font-size:0.78rem;color:var(--crimson-glow);margin-bottom:6px;">${item.thName}</div>
+              <p>${item.desc}</p>
+            </div>
+            <div class="shop-price-row">
+              <span class="shop-price">${item.price}</span>
+              <button type="button" class="btn-nav-crimson" style="padding:6px 14px;font-size:0.74rem;" onclick="openTopupModal('${item.id}')">Top Up</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      renderCards(cpPacks, "topup-cp-grid");
+      renderCards(passes, "topup-pass-grid");
+
+      window.openTopupModal = function (id) {
+        const all = [...cpPacks, ...passes];
+        const item = all.find((x) => x.id === id);
+        if (!item) return;
+        const acc = getRanAccount();
+        openModal(`
+          <span class="event-tag">${item.badge} • ${item.code}</span>
+          <h2 class="font-display" style="font-size:1.55rem;margin-bottom:4px;">${item.name}</h2>
+          <div style="color:var(--crimson-glow);font-size:0.88rem;margin-bottom:10px;">${item.thName} — <strong style="color:var(--gold);">${item.price}</strong></div>
+          <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:16px;">${item.desc}</p>
+          <form onsubmit="handleTopupSubmit(event, ${item.cp}, '${item.name.replace(/'/g, "")}')" style="display:flex;flex-direction:column;gap:12px;">
+            <input class="crimson-input" id="topup-email" type="text" placeholder="Account ID / Email" value="${acc ? acc.email : ""}" required />
+            <select class="crimson-input" aria-label="Payment Method">
+              <option value="promptpay">Thai QR PromptPay (Instant)</option>
+              <option value="card">Credit / Debit Card (Visa / Mastercard)</option>
+              <option value="truemoney">TrueMoney Wallet</option>
+            </select>
+            <input class="crimson-input" id="topup-ref" type="text" placeholder="Creator Affiliate Code (Optional: +5% CP, e.g. SG-LEGEND)" />
+            <button type="submit" class="btn-nav-crimson" style="padding:12px;border-radius:999px;">Confirm Payment (${item.price})</button>
+          </form>
+        `);
+      };
+
+      window.handleTopupSubmit = function (e, baseCp, name) {
+        e.preventDefault();
+        const email = document.getElementById("topup-email").value.trim();
+        const ref = document.getElementById("topup-ref").value.trim();
+        const bonus = ref ? Math.round(baseCp * 0.05) : 0;
+        const totalCp = baseCp + bonus;
+        if (!getRanAccount()) loginRanAccount(email, "Sacred Gate", 0);
+        addRanCP(totalCp, `${name} (+${totalCp.toLocaleString()} CP)`);
+        showToast(`เติมเงินสำเร็จ! รับ +${totalCp.toLocaleString()} CP ${bonus ? "(รวมโบนัส +5%)" : ""}`);
+        closeModal();
+      };
+    });
+  </script>
+</body>
+</html>

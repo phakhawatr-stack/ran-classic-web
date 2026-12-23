@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Item Shop — Ran Classic | Maxion Tech</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <!-- Shop Banner (Matches Web (1).png Column 3 Bottom) -->
+  <section class="page-hero-banner" style="height:260px;">
+    <img src="assets/img/hero-banner.jpg" alt="Ran Classic Shop Banner" />
+    <div class="page-hero-title">
+      <div class="eyebrow">Pre-Sale &amp; Cash Shop • 100 CP = $1.00 USD (~35 THB)</div>
+      <h1>Shop Banner</h1>
+      <div id="shop-countdown" style="margin-top:12px;"></div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom:64px;">
+    <div class="section-heading-right">
+      <div class="eyebrow">Ran Classic</div>
+      <h1>Item Shop</h1>
+    </div>
+
+    <!-- Premium Pack Row (Founder's Packs) -->
+    <div class="shop-row-header">
+      <h3>Premium Pack (Pre-Sale Founder's Packs)</h3>
+      <span style="font-size:0.8rem;color:var(--crimson-glow);">1 Feb – 16 Mar 2027</span>
+    </div>
+    <div class="shop-pack-grid" id="shop-premium-grid"></div>
+
+    <!-- Standard Pack Row (In-Game Cash Shop) -->
+    <div class="shop-row-header" style="margin-top:44px;">
+      <h3>Standard Pack (Refining &amp; QoL Essentials)</h3>
+      <span style="font-size:0.8rem;color:var(--text-secondary);">No Pay-to-Win Refining Ore Sold</span>
+    </div>
+    <div class="shop-pack-grid" id="shop-standard-grid"></div>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initCountdown("shop-countdown", "2027-03-16T00:00:00+07:00", "Pre-Sale Ends In");
+      const { premium, standard } = window.RAN_DATA.shop;
+
+      function renderCards(list, targetId) {
+        document.getElementById(targetId).innerHTML = list.map((item) => `
+          <div class="shop-card">
+            <div>
+              <div class="shop-thumb">
+                <span class="shop-tier-badge">${item.badge}</span>
+                ${getItemIconSvg(item.id)}
+              </div>
+              <h4 style="margin-top:12px;">${item.name}</h4>
+              <div style="font-size:0.78rem;color:var(--crimson-glow);margin-bottom:6px;">${item.thName}</div>
+              <p>${item.desc}</p>
+            </div>
+            <div class="shop-price-row">
+              <span class="shop-price">${item.price}</span>
+              <button type="button" class="btn-nav-crimson" style="padding:6px 12px;font-size:0.74rem;" onclick="openShopItem('${item.id}')">Details</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      renderCards(premium, "shop-premium-grid");
+      renderCards(standard, "shop-standard-grid");
+
+      window.openShopItem = function (id) {
+        const all = [...premium, ...standard];
+        const item = all.find((x) => x.id === id);
+        if (!item) return;
+        const cpMatch = item.price.match(/^([\d,]+)\s*CP/);
+        const cpCost = cpMatch ? Number(cpMatch[1].replace(/,/g, "")) : 0;
+
+        openModal(`
+          <span class="event-tag">${item.badge} • ${item.code}</span>
+          <h2 class="font-display" style="font-size:1.55rem;margin-bottom:4px;">${item.name}</h2>
+          <div style="color:var(--crimson-glow);font-size:0.88rem;margin-bottom:14px;">${item.thName}</div>
+          <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.65;margin-bottom:18px;">${item.desc}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border-subtle);">
+            <strong style="color:var(--gold);font-size:1.1rem;">${item.price}</strong>
+            <button class="btn-nav-crimson" onclick="handleShopBuy('${item.name.replace(/'/g, "")}', ${cpCost})">Purchase Pack</button>
+          </div>
+        `);
+      };
+
+      window.handleShopBuy = function (name, cpCost) {
+        if (cpCost > 0) {
+          if (spendRanCP(cpCost, name)) {
+            showToast(`ซื้อ ${name} สำเร็จ! หัก ${cpCost} CP`);
+            closeModal();
+          }
+        } else {
+          if (!getRanAccount()) loginRanAccount("founder@ranclassic.gg", "Sacred Gate", 500);
+          addRanCP(0, `${name} (Founder Pre-Sale)`);
+          showToast(`สั่งซื้อ ${name} สำเร็จ! ตรวจสอบใน Account Inventory`);
+          closeModal();
+        }
+      };
+    });
+  </script>
+</body>
+</html>
